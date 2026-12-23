@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oakrow Kitchen and Bath (demo site by Spiroma)</title>
+<meta name="description" content="Demo kitchen and bath remodeler site with a project request form.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;--pad:clamp(20px,4.6vw,72px)}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px;border-radius:6px}
+.wrap{max-width:1600px;width:100%;margin-inline:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:var(--r);font:650 16px var(--font);white-space:nowrap;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,filter .2s}
+.hot{background:var(--accent);color:var(--accent-ink)}.hot:hover{filter:brightness(.9)}
+.ghost{border-color:currentColor}.ghost:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.note{background:#000;color:#d0d0d0;font:400 13px/1.4 var(--font);text-align:center;padding:8px 16px}
+header{display:flex;align-items:center;gap:32px;padding-block:22px}.brand{margin-right:auto}
+nav{display:flex;gap:32px;font-weight:550;font-size:16px}nav a{padding:10px 0}header .btn{min-height:48px;padding:0 20px}
+.open{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px}.open i{flex:none;width:9px;height:9px;border-radius:50%;background:#9a9a9a}.open.yes i{background:#3fcf7f}
+.stars{display:inline-flex;gap:3px;color:var(--star,var(--accent))}.stars svg{width:22px;height:22px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.hours td{padding:11px 0;border-top:1px solid var(--line)}.hours td+td{text-align:right}.hours tr.now td{font-weight:700}
+section{padding-block:clamp(72px,8.5vw,140px)}
+.head{display:flex;flex-wrap:wrap;gap:16px 60px;align-items:end;justify-content:space-between;margin-bottom:clamp(30px,4vw,56px)}.head p{max-width:27em}
+.menu{columns:3;column-gap:clamp(32px,4.5vw,72px)}.menu .g{break-inside:avoid;margin-bottom:38px}.menu h3{margin-bottom:8px}.menu li{padding:10px 0;border-bottom:1px solid var(--mline,var(--line))}
+footer{padding:26px 0 40px;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;opacity:.78}
+.bar{display:none}
+@media(max-width:1020px){nav{display:none}.menu{columns:2}}
+@media(max-width:760px){header{padding-block:16px}header .btn{display:none}body{padding-bottom:64px}.row .btn{flex:1}.menu{columns:1}
+.bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;background:var(--bar,var(--bg));color:var(--bartext,var(--text));border-top:1px solid var(--line)}.bar a{display:grid;place-items:center;height:64px;font-weight:700}.bar a:first-child{background:var(--accent);color:var(--accent-ink)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.note a{text-decoration:underline;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root{--bg:#eceee8;--text:#1b211c;--accent:#1f4a38;--accent-ink:#fff;--line:#1b211c2b;--r:0px;--display:"Hedvig Letters Serif",serif;--font:"Figtree",sans-serif}
+.brand{font:400 27px var(--display)}.brand small{font:500 15px var(--font);margin-left:10px}
+.top{display:flex;flex-direction:column;min-height:calc(100svh - 34px)}.ttl{display:grid;grid-template-columns:1.5fr 1fr;gap:20px 60px;align-items:end;padding-block:clamp(10px,2vw,30px) clamp(24px,2.6vw,40px)}
+h1{font-size:clamp(46px,6.5vw,116px);font-weight:400;line-height:.98;letter-spacing:-.03em}.ttl p{font-size:20px;max-width:26em}
+.shot{position:relative;flex:1;min-height:430px}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.plan{position:absolute;right:var(--pad);bottom:0;width:min(420px,calc(100% - 2*var(--pad)));background:var(--accent);color:#fff;padding:30px}.plan h2{font-size:29px;font-weight:400;line-height:1.1;margin-bottom:16px}
+.plan label{display:grid;grid-template-columns:86px 1fr;align-items:center;font-weight:600;font-size:16px;border-top:1px solid #ffffff3d}.plan select{appearance:none;font:500 17px var(--font);color:#fff;background:none;border:0;min-height:52px;width:100%;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") right 4px center/12px no-repeat}.plan option{color:#1b211c}.plan .btn{width:100%;background:#fff;color:#173a2c;margin-top:14px}
+section h2{font-size:clamp(38px,4.6vw,76px);font-weight:400;line-height:1.02;letter-spacing:-.025em}
+.work{display:grid;grid-template-columns:1.35fr 1fr;grid-auto-rows:auto;gap:clamp(28px,3vw,48px)}figure{margin:0;display:flex;flex-direction:column}figure img{width:100%;aspect-ratio:3/2;object-fit:cover}figure.tall{grid-row:span 2}figure.tall img{flex:1;aspect-ratio:auto;min-height:0;height:100%}figure.wide{grid-column:1/-1}figure.wide img{aspect-ratio:21/9;object-position:50% 60%}figcaption{padding-top:14px;max-width:38em}figcaption b{display:block;font:400 25px var(--display)}
+.how{background:#1b211c;color:#eceee8;--line:#ffffff33;padding:0}.how .in{display:grid;grid-template-columns:1fr 1.05fr}.how img{width:100%;height:100%;object-fit:cover;min-height:560px}.how .tx{padding:clamp(56px,7vw,110px) var(--pad)}.how dl{margin:34px 0 0}.how dl div{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}.how dt{font:400 22px var(--display)}.how dd{margin:0}.how dd b{display:block;font-size:19px}
+#visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,110px)}#visit p{font-size:20px;margin:20px 0 26px;max-width:28em}.hours tr.now td{color:var(--accent)}
+@media(max-width:1020px){.how .in{grid-template-columns:1fr}.how img{min-height:0;height:420px}.top{min-height:0}.shot{min-height:560px}}
+@media(max-width:760px){.brand small{display:none}.ttl,.work,#visit .wrap{grid-template-columns:1fr}.shot{min-height:0;display:block}.shot img{position:static;height:300px}.plan{position:static;width:auto;padding:26px 20px}figure.tall img{aspect-ratio:3/2;flex:none;height:auto}figure.wide img{aspect-ratio:3/2}.how dl div{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<div class="note">Demo site. This remodeler is made up. <a href="../">See more by Spiroma</a></div>
+<div class="top"><header class="wrap"><a class="brand" href="#">Oakrow<small>Kitchen and bath</small></a><nav><a href="#work">Our work</a><a href="#how">How long it takes</a><a href="#visit">Showroom</a></nav><a class="btn hot" href="tel:+15555550128"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>(555) 555-0128</a></header>
+<div class="ttl wrap"><h1>Kitchens for people who cook.</h1><p>We draw it, build the cabinets in our own shop and fit it. The same crew, start to finish.</p></div>
+<div class="shot"><img alt="A bright oak kitchen with an island and four stools" fetchpriority="high" sizes="100vw" src="https://images.unsplash.com/photo-1788910209057-45a91c34e9f2?w=2000&q=80&auto=format" srcset="https://images.unsplash.com/photo-1788910209057-45a91c34e9f2?w=1000&q=78&auto=format 1000w,https://images.unsplash.com/photo-1788910209057-45a91c34e9f2?w=2000&q=80&auto=format 2000w,https://images.unsplash.com/photo-1788910209057-45a91c34e9f2?w=3000&q=78&auto=format 3000w"><form class="plan" id="pf"><h2>Tell us about the room</h2><label for="p1">Room<select id="p1"><option>Kitchen</option><option>Bathroom</option><option>Kitchen and bath</option><option>Laundry or pantry</option></select></label><label for="p2">Job<select id="p2"><option>Full remodel</option><option>New cabinets only</option><option>Counters and tile</option><option>Not sure yet</option></select></label><label for="p3">When<select id="p3"><option>In the next 3 months</option><option>Later this year</option><option>Just looking</option></select></label><button class="btn">Email the shop</button></form></div></div>
+<main><section id="work"><div class="wrap"><div class="head"><h2>Rooms we've finished</h2><p>Bring photos of what you like. Bring photos of what you can't stand, too. Those help more.</p></div><div class="work"><figure class="tall"><img loading="lazy" alt="Walnut and a big window" src="https://images.unsplash.com/photo-1771371282665-545256b20dca?w=1400&q=78&auto=format"><figcaption><b>Walnut and a big window</b>Drawers instead of doors down low, so nobody has to kneel to find a pan.</figcaption></figure><figure class=""><img loading="lazy" alt="Warm gray bath" src="https://images.unsplash.com/photo-1696987007764-7f8b85dd3033?w=1400&q=78&auto=format"><figcaption><b>Warm gray bath</b>Tile to the ceiling in the shower, two sinks, a light on each side of the mirror.</figcaption></figure><figure class=""><img loading="lazy" alt="One slab, counter to hood" src="https://images.unsplash.com/photo-1772567733035-edbd44fb56b1?w=1400&q=78&auto=format"><figcaption><b>One slab, counter to hood</b>The veins run across the whole wall. We matched them dry before cutting.</figcaption></figure><figure class="wide"><img loading="lazy" alt="Bath for two early risers" src="https://images.unsplash.com/photo-1604769319166-010643ace337?w=1400&q=78&auto=format"><figcaption><b>Bath for two early risers</b>Two mirrors, two taps, a vanity made in our shop.</figcaption></figure></div></div></section>
+<section class="how" id="how"><div class="in"><img loading="lazy" alt="Planing a cabinet door by hand in the workshop" src="https://images.unsplash.com/photo-1631396326838-de37e5f8bcbc?w=1500&q=78&auto=format"><div class="tx"><h2>About ten weeks</h2><dl><div><dt>Week 1</dt><dd><b>We measure</b>An hour at your house. No charge.</dd></div><div><dt>Weeks 2 to 3</dt><dd><b>We draw it</b>You get drawings and one fixed price.</dd></div><div><dt>Weeks 4 to 8</dt><dd><b>We build it</b>Your old kitchen stays usable the whole time.</dd></div><div><dt>Weeks 9 to 10</dt><dd><b>We fit it</b>Out with the old one, in with yours.</dd></div></dl></div></div></section>
+<section id="visit"><div class="wrap"><div><h2>Come and open some drawers</h2><p>62 Tannery Lane. Three full kitchens and a wall of tile to put your hands on. Coffee's on.</p><a class="btn hot" href="tel:+15555550128"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>(555) 555-0128</a></div><table class="hours"><tbody><tr><td>Monday</td><td>8 AM to 5 PM</td></tr><tr><td>Tuesday</td><td>8 AM to 5 PM</td></tr><tr><td>Wednesday</td><td>8 AM to 5 PM</td></tr><tr><td>Thursday</td><td>8 AM to 5 PM</td></tr><tr><td>Friday</td><td>8 AM to 4 PM</td></tr><tr><td>Saturday</td><td>9 AM to 1 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></tbody></table></div></section></main>
+<footer><div class="wrap"><span>Oakrow Kitchen and Bath is an invented business. Names, prices and details are examples.</span><a href="../">Site by Spiroma</a></div></footer>
+<div class="bar"><a href="tel:+15555550128">Call</a><a href="#visit">Find us</a></div>
+<script>
+(()=>{const H=[[],[[8,17]],[[8,17]],[[8,17]],[[8,17]],[[8,16]],[[9,13]]],D=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+// the business's own time zone decides "open now" and which row of the hours is highlighted
+const t=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})),d=t.getDay(),h=t.getHours()+t.getMinutes()/60;
+const f=x=>{const m=Math.round(x*60),hh=Math.floor(m/60),mm=m%60;return (hh%12||12)+(mm?":"+String(mm).padStart(2,"0"):"")+(hh<12?" AM":" PM")};
+let s="",on=false;const cur=H[d].find(p=>h>=p[0]&&h<p[1]),nx=H[d].find(p=>p[0]>h);
+if(cur){on=true;s="Open now until "+f(cur[1])}
+else if(nx)s=H[d].some(p=>p[1]<=h)?"Closed for now. Back at "+f(nx[0]):"Opens at "+f(nx[0])+" today";
+else for(let i=1;i<=7;i++){const e=(d+i)%7;if(H[e].length){s="Closed now. Opens "+(i===1?"tomorrow":D[e])+" at "+f(H[e][0][0]);break}}
+document.querySelectorAll("[data-open]").forEach(o=>{o.classList.toggle("yes",on);o.querySelector("span").textContent=s});
+document.querySelectorAll(".hours").forEach(tb=>{const r=tb.rows[(d+6)%7];r.className="now";
+document.querySelectorAll("[data-today]").forEach(e=>e.textContent=D[d]+": "+r.cells[1].textContent)});
+})();
+(()=>{const f=document.getElementById("pf"),v=i=>document.getElementById(i).value;
+f.addEventListener("submit",e=>{e.preventDefault();location.href="mailto:hello@example.com?subject="+encodeURIComponent(v("p1")+": "+v("p2"))+"&body="+encodeURIComponent("Room: "+v("p1")+"\nJob: "+v("p2")+"\nWhen: "+v("p3")+"\n\nMy name and town: ")})})();
+</script>
+</body>
+</html>
