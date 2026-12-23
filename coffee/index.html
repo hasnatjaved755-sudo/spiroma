@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marlow Street Coffee</title>
+<meta name="description" content="Demo website for a made-up neighborhood coffee shop, designed by Spiroma.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sun:#f5bf37;--ink:#2a1430;--red:#dc4a24;--white:#fffdf8;--plum:#4a2752}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,18px);max-width:1310px;margin:auto}
+header b{font:400 22px/1 "Young Serif",Georgia,serif}
+nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;padding:10px 0}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;max-width:1310px;margin:auto;padding-left:max(5vw,18px)}
+.hero h1{font-size:clamp(42px,5.7vw,76px)}
+.hero p{max-width:27em;font-size:19px;margin:20px 0 26px}
+.hero svg{display:block;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.btn.two{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#now{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:24px}
+#now i{width:12px;height:12px;border-radius:50%;background:var(--red)}#now.on i{background:#1f7a3f}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.menu{background:var(--white)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,60px);margin-top:36px}
+.cols h3{font-size:26px;padding-bottom:12px;border-bottom:3px solid var(--sun)}
+dl{margin:0}dl div{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:14px 0;border-bottom:1px solid #2a143022}
+dt{font-weight:700}dd{margin:0}dd.d{grid-column:1/-1;color:#5d4a62;font-size:16px}
+.story{background:var(--red);color:#fff}
+.story .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.story p{font-size:19px;max-width:32em}
+.visit{background:var(--ink);color:#fff}
+.visit .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}
+table{width:100%;border-collapse:collapse}td{padding:11px 0;border-bottom:1px solid #ffffff2e}td+td{text-align:right}tr.t td{color:var(--sun);font-weight:700}
+.visit .btn{background:var(--sun);color:var(--ink)}.visit .two{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+footer{background:var(--ink);color:#e4d8e8;padding:0 max(5vw,18px) 40px;font-size:15px}
+.bar{display:none}
+@media(max-width:820px){.hero,.cols,.story .in,.visit .in{grid-template-columns:1fr}.hero{padding-right:max(5vw,18px)}.hero svg{margin-top:8px}nav a:not(:last-child){display:none}
+.bar{display:grid;grid-template-columns:1fr 1fr;position:sticky;bottom:0;background:var(--white);box-shadow:0 -2px 12px #2a143033;padding:8px 8px max(8px,env(safe-area-inset-bottom));gap:8px}.bar .btn{min-height:48px;border-radius:14px}}
+@media(prefers-reduced-motion:no-preference){.st{stroke-dasharray:420;animation:s 5s ease-in-out infinite alternate}@keyframes s{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<div class="demo">Demo site. The café is made up. <a href="../">See more by Spiroma</a></div>
+<header><b>Marlow Street Coffee</b><nav><a href="#menu">Menu</a><a href="#story">Our roast</a><a href="#visit">Find us</a></nav></header>
+<main>
+<section class="hero">
+<div><h1>Coffee worth leaving the house early for</h1>
+<p>Small-batch espresso, pastries out of our own oven by seven, and a window seat if you're quick.</p>
+<div class="row"><a class="btn" href="#menu">See the menu</a><a class="btn two" href="#visit">Hours and directions</a></div>
+<div id="now"><i></i><span>Open daily from 7 am</span></div></div>
+<svg viewBox="0 0 640 600" role="img" aria-label="A large cup of coffee and a croissant on a table in morning sun">
+<defs><linearGradient id="c" x1="0" x2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f0dcc6"/></linearGradient><clipPath id="k"><path d="M150 250h300c0 140-46 214-104 226h-92c-58-12-104-86-104-226z"/></clipPath></defs>
+<circle cx="330" cy="280" r="262" fill="#fbd873"/><path d="M10 520v26c0 40 140 54 312 54s312-14 312-54v-26z" fill="#a83113"/><ellipse cx="322" cy="520" rx="312" ry="64" fill="#dc4a24"/>
+<path d="M300 520c120-26 300-24 330-8 8 26-60 56-170 64-70-4-130-12-180-24z" fill="#b93a18"/>
+<ellipse cx="300" cy="506" rx="232" ry="32" fill="#fffdf8"/><ellipse cx="300" cy="500" rx="150" ry="16" fill="#e9d3bb"/><path d="M68 506c0 24 104 42 232 42s232-18 232-42c-20 20-120 28-232 28S88 526 68 506z" fill="#dfc4a8"/>
+<path d="M440 286c74-20 118 14 104 72-12 50-70 72-126 66l10-32c40 4 72-10 78-40 6-32-24-46-70-32z" fill="#f0dcc6"/>
+<path d="M150 250h300c0 140-46 214-104 226h-92c-58-12-104-86-104-226z" fill="url(#c)"/>
+<g clip-path="url(#k)"><path d="M392 240h70v240H300c62-40 92-120 92-240z" fill="#e2c5a8"/><path d="M150 332h300v46H150z" fill="#2a1430"/><path d="M386 332h70v46h-84z" fill="#170a1b"/></g>
+<ellipse cx="300" cy="250" rx="150" ry="30" fill="#fffdf8"/><ellipse cx="300" cy="253" rx="134" ry="22" fill="#4b2417"/><path d="M300 270c-66-6-84-26-48-31 24-3 42 3 48 9 6-6 24-12 48-9 36 5 18 25-48 31z" fill="#f0c89c"/>
+<g fill="none" stroke="#fffdf8" stroke-width="13" stroke-linecap="round"><path class="st" d="M262 212c-40-46 30-70 4-118-12-22-38-16-38 4 0 16 22 20 30 6"/><path class="st" d="M338 208c36-48-30-78 2-136 16-28 50-18 48 8-2 20-30 22-38 4"/></g>
+<g><path d="M452 540c-10-46 40-84 92-80 48 4 86 36 88 76-20-14-40-16-54-10-34-16-88-12-126 14z" fill="#e39a3b"/><path d="M500 474c12 14 14 34 8 50m38-60c14 16 16 38 12 58m36-46c8 14 8 32 2 48" stroke="#a9601a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M472 494c18-20 46-28 72-26" stroke="#f9c878" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+</svg>
+</section>
+<section class="band menu" id="menu"><div class="in"><h2>What we're pouring</h2><div class="cols" id="m"></div></div></section>
+<section class="band story" id="story"><div class="in"><div><h2>Roasted two doors down, never more than ten days ago</h2></div><div><p>We roast on Mondays and Thursdays in the old print shop next to the bakery. Every bag has its roast date on it, and anything older than ten days goes into cold brew.</p><p>Want beans for home? Tell us how you brew and we'll grind them while you wait.</p></div></div></section>
+<section class="band visit" id="visit"><div class="in"><div><h2>Come and sit down</h2><p style="font-size:19px">214 Marlow Street, on the corner by the library.<br>Street parking is free before 9 am.</p><div class="row"><a class="btn" href="tel:+15555550142">Call (555) 555-0142</a><a class="btn two" href="#visit">Get directions</a></div></div><table id="h"><tbody></tbody></table></div></section>
+</main>
+<footer><div class="in">Marlow Street Coffee is a sample business made to show what a one-page site can do. Prices and details are examples.</div></footer>
+<div class="bar"><a class="btn" href="tel:+15555550142">Call us</a><a class="btn two" href="#menu">Menu</a></div>
+<script>{
+const M={"Coffee":[["Espresso","3.25","Chocolate, cherry, short finish"],["Flat white","4.50","Double shot, silky milk"],["Maple oat latte","5.75","Real maple, no syrup pump"],["Cold brew","4.75","Steeped eighteen hours"]],"From the oven":[["Butter croissant","4.25","Three days of folding"],["Morning bun","4.50","Orange sugar, sticky edges"],["Banana bread","3.75","Toasted, salted butter"],["Seeded bagel","3.50","With whipped cream cheese, add 1.50"]],"Something bigger":[["Egg and cheddar roll","8.50","Soft egg, hot sauce mayo"],["Avocado on rye","9.75","Lemon, chili, pickled onion"],["Granola bowl","8.25","Thick yogurt, whatever fruit is good"],["Soup of the day","7.50","From 11:30, with bread"]]};
+document.getElementById('m').innerHTML=Object.entries(M).map(([s,a])=>`<div><h3>${s}</h3><dl>${a.map(i=>`<div><dt>${i[0]}</dt><dd>${i[1]}</dd><dd class="d">${i[2]}</dd></div>`).join('')}</dl></div>`).join('');
+const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],H=[[8,15],[7,17],[7,17],[7,17],[7,17],[7,18],[8,18]],f=h=>(h%12||12)+(h<12?' am':' pm');
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const d=D.indexOf(p.weekday),t=+p.hour+p.minute/60,o=t>=H[d][0]&&t<H[d][1],n=document.getElementById('now');
+n.className=o?'on':'';n.lastElementChild.textContent=o?`Open now until ${f(H[d][1])}`:t<H[d][0]?`Closed now, opens at ${f(H[d][0])}`:`Closed now, opens tomorrow at ${f(H[(d+1)%7][0])}`;
+document.querySelector('#h tbody').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i==d?' class="t"':''}><td>${D[i]}</td><td>${f(H[i][0])} to ${f(H[i][1])}</td></tr>`).join('');
+}</script>
+</body>
+</html>

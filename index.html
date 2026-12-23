@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiroma restaurant websites</title>
+<meta name="description" content="One-page websites for cafes, diners and restaurants. $500 once, and you see the draft before you pay anything.">
+<meta property="og:title" content="Spiroma: one-page websites for restaurants and cafes">
+<meta property="og:description" content="$500 once. You see your draft before you pay anything.">
+<meta property="og:image" content="https://hasnatjaved755-sudo.github.io/spiroma/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231d1238'/%3E%3Cpath d='M20 34C8 26 32 20 22 11c-5-4-12 1-9 6 2 3 7 2 7-2' fill='none' stroke='%23ff5a36' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--lilac:#c8b9fb;--ink:#1d1238;--red:#ff5a36;--white:#fffdfb}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--lilac);color:var(--ink);font:500 18px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,5.6vw,76px)}h2{font-size:clamp(34px,4.6vw,58px)}h3{font-size:26px}
+a{color:inherit}img{max-width:100%;height:auto;display:block}p{text-wrap:pretty}
+.band{padding:clamp(44px,6.5vw,96px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:700;letter-spacing:-.03em}.logo svg{width:32px}
+nav{display:flex;gap:24px}nav a{text-decoration:none;font-weight:700;padding:10px 0}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(20px,4vw,60px);padding:clamp(20px,3vw,40px) max(5vw,18px) 0;overflow:hidden;align-items:center}
+.hero p{font-size:21px;max-width:27em;margin:20px 0 26px}
+.ph{position:relative;height:clamp(420px,50vw,640px)}
+.ph a{position:absolute;width:41%;border:7px solid var(--ink);border-radius:32px;overflow:hidden;background:var(--ink);box-shadow:-14px 18px 0 #1d123830}
+.ph a:nth-child(1){left:0;top:19%}.ph a:nth-child(2){left:30%;top:3%;z-index:2}.ph a:nth-child(3){right:-1%;top:26%;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:14px;border:0;background:var(--ink);color:#fff;text-decoration:none;font:700 18px "Familjen Grotesk",sans-serif;cursor:pointer}
+.btn.r{background:var(--red);color:var(--ink)}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.work{background:var(--ink);color:#fff}.work>.in>p{font-size:20px;max-width:36em;margin:16px 0 0;color:#ddd3fb}
+.d{display:grid;grid-template-columns:1.55fr 1fr;border-radius:22px;overflow:hidden;margin-top:26px;color:var(--ink);background:var(--c)}
+.d .s{height:clamp(240px,34vw,430px);overflow:hidden}.d .s img{width:100%;height:100%;object-fit:cover;object-position:top}
+.d .x{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}.d p{margin:0 0 8px}
+.d.w{color:#fff}.d.w .btn{background:#fff;color:var(--ink)}
+.price{background:var(--red)}.price .in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,6vw,90px);align-items:start}
+.num{font-size:clamp(110px,17vw,220px);font-weight:700;line-height:.8;letter-spacing:-.06em;margin:22px 0 26px}
+ul{list-style:none;margin:0;padding:0}.price li{padding:15px 0;border-bottom:2px solid #1d123833}.price li b{display:block;font-size:21px}
+.how{background:var(--white)}.st{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:36px}
+.st div{border-top:6px solid var(--lilac);padding-top:18px}.st p,.kb p{margin:10px 0 0}
+.kb{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,5vw,70px);align-items:center;margin-top:clamp(50px,7vw,90px);background:#ebe5ff;border-radius:22px;padding:clamp(22px,3.4vw,44px)}.kb img{border-radius:12px;width:100%}
+details{border-bottom:2px solid #1d123826}summary{font-size:21px;font-weight:700;padding:18px 0;cursor:pointer;min-height:48px}details p{margin:0 0 20px;max-width:44em}
+.faq{margin-top:clamp(50px,7vw,90px)}
+.ask .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px)}.ask p{font-size:20px}
+label{display:block;font-weight:700;margin-bottom:16px}input{display:block;width:100%;min-height:54px;margin-top:6px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:var(--white);color:var(--ink);font:500 18px "Familjen Grotesk",sans-serif}
+footer{background:var(--ink);color:#ddd3fb;padding:28px max(5vw,18px) 44px;font-size:16px}
+@media(max-width:860px){.d .s{height:auto;aspect-ratio:1280/740}.hero,.d,.price .in,.st,.kb,.ask .in{grid-template-columns:1fr}.ph{height:min(100vw,560px)}nav a:not(:last-child){display:none}.hero{padding-bottom:0}}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38C4 28 36 21 23 9c-7-5-16 1-12 8 3 4 9 2 9-3" fill="none" stroke="#1d1238" stroke-width="5" stroke-linecap="round"/></svg>Spiroma</div><nav><a href="#work">Demos</a><a href="#price">Price</a><a href="#ask">Get a draft</a></nav></header>
+<main>
+<section class="hero"><div><h1>Websites for restaurants that only have a Facebook page</h1><p>One page with your menu, hours, map and a call button, made for phones. $500 once. You see your draft before you pay anything.</p><div class="row"><a class="btn" href="#ask">Get a free draft</a><a class="btn o" href="#work">See the demos</a></div></div>
+<div class="ph"><a href="taqueria/" aria-label="Open the taqueria demo"><img src="img/taqueria-m.jpg" alt="Taqueria demo on a phone" width="390" height="780"></a><a href="coffee/" aria-label="Open the coffee shop demo"><img src="img/coffee-m.jpg" alt="Coffee shop demo on a phone" width="390" height="780"></a><a href="diner/" aria-label="Open the diner demo"><img src="img/diner-m.jpg" alt="Diner demo on a phone" width="390" height="780"></a></div></section>
+<section class="band work" id="work"><div class="in"><h2>Open one and try it on your phone</h2><p>These three businesses are made up, so you can see the range before I start on yours. The sites are real and they work.</p>
+<div class="d" style="--c:#f5bf37"><a class="s" href="coffee/" tabindex="-1" aria-hidden="true"><img src="img/coffee-d.jpg" alt=""></a><div class="x"><h3>Marlow Street Coffee</h3><p>Shows whether the shop is open right now, and keeps the call button under your thumb on a phone.</p><a class="btn" href="coffee/">Open the coffee shop</a></div></div>
+<div class="d w" style="--c:#1d3fae"><a class="s" href="taqueria/" tabindex="-1" aria-hidden="true"><img src="img/taqueria-d.jpg" alt=""></a><div class="x"><h3>Taquería La Veleta</h3><p>Customers tap what they want, see the total, then call the order in. No delivery app taking a cut.</p><a class="btn" href="taqueria/">Open the taqueria</a></div></div>
+<div class="d" style="--c:#a6dccd"><a class="s" href="diner/" tabindex="-1" aria-hidden="true"><img src="img/diner-d.jpg" alt=""></a><div class="x"><h3>Dot's Blue Plate</h3><p>Today's special picks itself out by the day of the week. Nobody has to remember to update it.</p><a class="btn" href="diner/">Open the diner</a></div></div>
+</div></section>
+<section class="band price" id="price"><div class="in"><div><h2>One price, paid once</h2><div class="num">$500</div><p style="font-size:20px;max-width:24em">Pay after you've seen the draft and said yes. If you don't like it, you owe nothing.</p></div><ul>
+<li><b>Your own design</b>Colors, lettering and pictures that fit your place. Not a template with your name on it.</li>
+<li><b>Menu, hours, map and call button</b>Everything a hungry person looks for, on one page.</li>
+<li><b>Two rounds of changes</b>Tell me what's off and I fix it before it goes live.</li>
+<li><b>Put online for you</b>Hosting on a free plan, set up by me. If you want your own web address, that's usually about $10 to $15 a year, paid by you and owned by you.</li>
+<li><b>The files are yours</b>No monthly fee to me and no lock-in.</li></ul></div></section>
+<section class="band how"><div class="in"><h2>How it goes</h2><div class="st"><div><h3>You send the name</h3><p>The name of your place and any link you have. A Facebook page or Google listing is enough.</p></div><div><h3>I send a draft</h3><p>A real page you can open on your phone, not a picture of one. This part is free.</p></div><div><h3>You decide</h3><p>Say yes and I finish it, put it online and send the invoice. Say no and that's the end of it.</p></div></div>
+<div class="kb"><div><h3>Something I run myself</h3><p>KeyBlot is my own web app. It finds emails, API keys and card numbers in a screenshot and covers them before you share it. I designed it, built it and keep it online.</p><p><a class="btn" href="https://keyblot.pages.dev/">See KeyBlot</a></p></div><img src="img/keyblot.jpg" alt="The KeyBlot website"></div>
+<div class="faq"><h2>Questions owners ask</h2><div style="margin-top:20px">
+<details open><summary>I already have Facebook. Why pay for this?</summary><p>Facebook can ask people to log in before they see your page, and you can't control how your menu looks there. A site shows up under your Google listing's "Website" button and opens straight to the menu.</p></details>
+<details><summary>Can I change the menu later?</summary><p>Yes. Small changes in the first month are free. After that, email me the change and I'll tell you the price first, or anyone who edits web pages can do it, because the files are yours.</p></details>
+<details><summary>Where are you?</summary><p>Lahore, Pakistan. I work by email, so the time difference rarely matters.</p></details>
+<details><summary>Do you do anything besides restaurants?</summary><p>Yes: salons, repair shops, small stores, and landing pages for apps. Same price for one page. Bigger jobs get a fixed quote before any work starts.</p></details></div></div></div></section>
+<section class="band ask" id="ask"><div class="in"><div><h2>See your place as a website</h2><p>Fill this in and your email app opens with the message ready. Or write to <a href="mailto:hasnatjaved755@gmail.com">hasnatjaved755@gmail.com</a>.</p></div>
+<form id="f"><label for="n">Name of your place<input id="n" name="n" required autocomplete="organization"></label><label for="c">City and state<input id="c" name="c" autocomplete="address-level2"></label><label for="l">Facebook or Google link, if you have one<input id="l" name="l" inputmode="url"></label><button class="btn">Ask for a free draft</button></form></div></section>
+</main>
+<footer><div class="in">Spiroma is Mian Hasnat Javed, Lahore, Pakistan.</div></footer>
+<script>{
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=i=>document.getElementById(i).value.trim();
+location.href='mailto:hasnatjaved755@gmail.com?subject='+encodeURIComponent('Free draft for '+v('n'))+'&body='+encodeURIComponent(`Hi Hasnat,\n\nI'd like to see a draft website for ${v('n')}${v('c')?' in '+v('c'):''}.\n${v('l')?'\nLink: '+v('l')+'\n':''}`)};
+}</script>
+</body>
+</html>
