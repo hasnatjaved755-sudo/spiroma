@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Big homework, one stripe at a time (sample page by Spiroma)</title>
+<meta name="description" content="Sample page: type in tonight's homework and get small timed steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800;900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--road:#2b2a28;--road2:#3a3936;--paint:#fbfbf8;--sun:#ffc814;--bag:#c9410b;--ink:#1d1c1a;--soft:#55534e;
+--display:"Gabarito",sans-serif;--font:"Atkinson Hyperlegible Next",sans-serif;--pad:clamp(20px,5vw,76px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--font);color:var(--ink);background:var(--paint)}
+img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(36px,4.8vw,72px)}
+:focus-visible{outline:3px solid var(--bag);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{background:var(--road);color:#fff;font-size:15px;padding:8px var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#000}
+
+.top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:min(calc(100svh - 38px),900px);background:var(--sun)}
+.say{padding:26px var(--pad) clamp(34px,4vw,56px);display:flex;flex-direction:column}
+.say header{display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:700}
+.logo{font:800 21px/1.1 var(--display)}
+.say nav{display:flex;gap:22px;font-size:17px}.say nav a{text-decoration:none;padding:8px 0}.say nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.mid{margin:auto 0;padding-top:34px}
+h1{font-size:clamp(50px,6.5vw,106px);line-height:.93;letter-spacing:-.025em}
+.mid>p{font-size:clamp(18px,1.5vw,21px);max-width:31em;margin:22px 0 28px}
+.ask{background:var(--paint);border-radius:12px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:14px;max-width:620px}
+.ask label,.ask legend{display:block;font-weight:700;font-size:16px;margin-bottom:6px;padding:0}
+.ask select{width:100%;height:54px;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:0 14px}
+.ask fieldset{border:0;padding:0;min-width:0}
+.mins{display:flex}.mins label{margin:0}
+.mins span{display:grid;place-items:center;width:66px;height:54px;border:2px solid var(--ink);margin-left:-2px;background:#fff;font-weight:700;cursor:pointer}
+.mins label:first-child span{border-radius:8px 0 0 8px;margin-left:0}.mins label:last-child span{border-radius:0 8px 8px 0}
+.mins input:checked+span{background:var(--ink);color:#fff}.mins input:focus-visible+span{outline:3px solid var(--bag);outline-offset:3px;position:relative;z-index:1}
+.ask .btn{grid-column:1/-1}
+.shot{position:relative;overflow:hidden;background:var(--road)}
+.shot img{position:absolute;inset:0;width:100%;height:130%;object-fit:cover;object-position:86% 0}
+
+.road{background:var(--road);color:#fff;padding:clamp(56px,7vw,104px) 0 0}
+.road .head{padding:0 var(--pad) clamp(28px,3vw,44px);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.road .head p{max-width:27em;color:#dcdad4}
+.steps{list-style:none;padding:0}
+.st{display:grid;grid-template-columns:clamp(74px,11vw,170px) minmax(0,1fr) auto;gap:clamp(12px,2.4vw,36px);align-items:center;background:var(--paint);color:var(--ink);padding:16px var(--pad);min-height:92px;border-bottom:clamp(14px,1.9vw,26px) solid var(--road);transition:background .25s}
+.st b{font:900 clamp(28px,3.2vw,46px)/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st b small{font:700 16px var(--font);margin-left:4px}
+.st p{font-size:clamp(18px,1.75vw,25px);line-height:1.3;font-weight:600}
+.st .btn{min-width:112px}
+.st.wait{background:#b9b7b1}.st.wait .btn{visibility:hidden}
+.st.now{padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(24px,3vw,44px)}
+.st.now b{font-size:clamp(40px,6.4vw,100px)}.st.now{grid-template-columns:clamp(112px,20vw,310px) minmax(0,1fr) auto}
+.st.now p{font-size:clamp(21px,2.5vw,36px);line-height:1.18}
+.st.done{background:var(--sun)}.st.done p{text-decoration:line-through;text-decoration-thickness:2px}
+.st.done .btn{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:0 8px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.end{padding:clamp(30px,4vw,54px) var(--pad) clamp(56px,7vw,100px);display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.end p{font:900 clamp(28px,3.6vw,54px)/1.05 var(--display);max-width:18em}
+.road .btn.lite{background:#fff;color:var(--ink)}
+
+.deck{padding:clamp(60px,8vw,120px) 0 clamp(50px,6vw,90px)}
+.deck .head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.deck .head p{max-width:32em;color:var(--soft);margin-top:14px}
+.ar{display:flex;gap:10px}.ar button{width:56px;height:56px;border-radius:8px;border:2px solid var(--ink);background:none;display:grid;place-items:center}
+.ar button:hover{background:var(--ink);color:#fff}.ar button:disabled{opacity:.3;background:none;color:inherit;cursor:default}
+.slides{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 18px;scroll-padding:0 var(--pad);scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
+.sl{flex:0 0 min(82vw,860px);scroll-snap-align:start;display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;height:440px;background:var(--road);color:#fff}
+.sl div{padding:clamp(24px,3vw,42px);display:flex;flex-direction:column}
+.sl h3{font-size:clamp(30px,3.3vw,48px)}.sl p{margin-top:auto;padding-top:26px;font-size:19px}
+.sl img{width:100%;height:100%;object-fit:cover}
+.sl.y{background:var(--sun);color:var(--ink)}.sl.o{background:var(--bag)}.sl.g{background:#e4e2dc;color:var(--ink)}
+
+.doors{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#e4e2dc}
+.doors>img{width:100%;height:100%;max-height:820px;object-fit:cover}
+.doors>div{padding:clamp(44px,6vw,96px) var(--pad)}
+.tabs{display:flex;margin:28px 0 26px;border-bottom:3px solid var(--ink);gap:4px}
+.tabs button{border:0;background:none;padding:12px 20px;font-weight:700;border-radius:8px 8px 0 0;min-height:48px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.pane h3{font-size:clamp(25px,2.4vw,34px);margin-bottom:12px}.pane p{max-width:34em;font-size:19px}.pane p+p{margin-top:12px}
+.pane .btn{margin-top:24px}
+
+.help{padding:clamp(60px,8vw,116px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(34px,6vw,96px);background:var(--sun)}
+.help p.big{font-size:20px;max-width:28em;margin:20px 0 24px}
+form.w{display:grid;gap:14px;background:var(--paint);border-radius:12px;padding:clamp(20px,2.6vw,34px)}
+form.w label{font-weight:700;font-size:16px;display:grid;gap:6px}
+form.w input,form.w textarea{border:2px solid var(--ink);border-radius:8px;background:#fff;padding:13px 14px;width:100%;font-weight:400;font-size:18px}
+.msg{min-height:1.5em;font-weight:700}
+footer{background:var(--road);color:#e9e7e1;padding:30px var(--pad);font-size:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){
+.top{grid-template-columns:1fr;min-height:0}.shot{order:-1;height:52vw;min-height:230px;max-height:380px}.shot img{height:210%;object-position:60% 0}
+.say{padding-top:18px}.say nav{display:none}.mid{padding-top:26px}
+.doors{grid-template-columns:1fr}.doors>img{height:62vw}.help{grid-template-columns:1fr}
+.sl{grid-template-columns:1fr;grid-template-rows:210px 1fr;height:auto}.sl img{order:-1}}
+@media(max-width:620px){
+.ask{grid-template-columns:1fr;padding:16px}.mins label{flex:1}.mins span{width:auto}
+.st,.st.now{grid-template-columns:auto minmax(0,1fr);row-gap:14px}.st:not(.now){grid-template-columns:74px minmax(0,1fr)}
+.st.now{grid-template-columns:1fr}.st.now b{font-size:76px}.st .acts{grid-column:1/-1}.st.now .btn{flex:1}
+.st:not(.now) .acts{display:none}.st.done .acts{display:none}
+.tabs button{padding:12px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note">Sample page by Spiroma, made for your Craigslist post. Your name, your words and your photos would go here.</div>
+
+<section class="top">
+  <div class="say">
+    <header><span class="logo">Your nonprofit’s name</span><nav><a href="#tips">Tips</a><a href="#who">Parents</a><a href="#help">Get help</a></nav></header>
+    <div class="mid">
+      <h1>Big homework. One stripe at a time.</h1>
+      <p>For kids with ADHD, and anyone who freezes before they start. Pick what’s due. Get small steps, each with its own timer.</p>
+      <form class="ask" id="ask">
+        <div><label for="kind">What’s due?</label>
+          <select id="kind"><option value="essay">An essay or report</option><option value="math">A math worksheet</option><option value="test">A test to study for</option><option value="project">A big project</option><option value="read">Reading a chapter</option></select></div>
+        <fieldset><legend>Minutes tonight</legend><div class="mins">
+          <label><input class="sr" type="radio" name="m" value="20"><span>20</span></label><label><input class="sr" type="radio" name="m" value="40" checked><span>40</span></label><label><input class="sr" type="radio" name="m" value="60"><span>60</span></label></div></fieldset>
+        <button class="btn">Show me the first step</button>
+      </form>
+    </div>
+  </div>
+  <div class="shot"><img alt="A child with an orange school backpack starting across a striped crosswalk" fetchpriority="high" sizes="(max-width:900px) 100vw, 60vw" src="https://images.unsplash.com/photo-1783169204582-5b86f90c4715?w=2000&q=80&auto=format" srcset="https://images.unsplash.com/photo-1783169204582-5b86f90c4715?w=1100&q=78&auto=format 1100w,https://images.unsplash.com/photo-1783169204582-5b86f90c4715?w=2000&q=80&auto=format 2000w,https://images.unsplash.com/photo-1783169204582-5b86f90c4715?w=2800&q=78&auto=format 2800w"></div>
+</section>
+
+<section class="road" id="road" tabindex="-1">
+  <div class="head"><h2 id="rt"></h2><p id="rs"></p></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="end"><p id="em"></p><button class="btn lite" id="again">Start over</button></div>
+  <div class="sr" aria-live="polite" id="live"></div>
+</section>
+
+<section class="deck" id="tips">
+  <div class="head"><div><h2>Four things to try tonight</h2><p>This is where your PowerPoint goes. Kids swipe through it on a phone, one idea per card.</p></div>
+  <div class="ar"><button id="pv" aria-label="Previous card"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx" aria-label="Next card"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="slides" id="slides" tabindex="0" aria-label="Study tips">
+    <article class="sl"><div><h3>Write a bad first line on purpose</h3><p>A bad line can be fixed. An empty page just stares back at you.</p></div><img loading="lazy" alt="A hand writing with a red pencil" src="https://images.unsplash.com/photo-1588451658749-a65f4fc8763e?w=1100&q=78&auto=format"></article>
+    <article class="sl y"><div><h3>One thing on the desk</h3><p>Put the other books on the floor. If you can’t see them, they can’t interrupt.</p></div><img loading="lazy" alt="One pencil on an empty white desk" src="https://images.unsplash.com/photo-1516962215378-7fa2e137ae93?w=1100&q=78&auto=format"></article>
+    <article class="sl o"><div><h3>Stop when the timer stops</h3><p>Even mid-sentence. It makes the next start easier, because you already know what comes next.</p></div><img loading="lazy" alt="The end of a yellow pencil with a pink eraser" src="https://images.unsplash.com/photo-1705023290957-e8aa1ffb6d51?w=1100&q=78&auto=format"></article>
+    <article class="sl g"><div><h3>Tell someone you finished</h3><p>Say it out loud to a person, a pet or the fridge. Finishing should feel like something.</p></div><img loading="lazy" alt="Coloured pencils in a tin on a sunny table" src="https://images.unsplash.com/photo-1588912914049-d2664f76a947?w=1100&q=78&auto=format"></article>
+  </div>
+</section>
+
+<section class="doors" id="who">
+  <img loading="lazy" alt="A child working through a page of maths, seen from behind" src="https://images.unsplash.com/photo-1560785477-d43d2b34e0df?w=1400&q=78&auto=format">
+  <div><h2>Who’s asking?</h2>
+    <div class="tabs" role="tablist" aria-label="Choose who you are"><button role="tab" id="t0" aria-controls="pane" aria-selected="true">I’m a kid</button><button role="tab" id="t1" aria-controls="pane" aria-selected="false" tabindex="-1">Parent</button><button role="tab" id="t2" aria-controls="pane" aria-selected="false" tabindex="-1">Teacher</button></div>
+    <div class="pane" id="pane" role="tabpanel" aria-labelledby="t0"></div></div>
+</section>
+
+<section class="help" id="help">
+  <div><h2>Stuck on something bigger?</h2><p class="big">Parents can write to you from here. You get it as an email, and you can answer from your phone.</p><button class="btn" id="give" type="button">Donate</button><p class="msg" id="gm" role="status"></p></div>
+  <form class="w" id="w"><label>Your name<input name="n" autocomplete="name" required></label><label>Your email<input type="email" name="e" autocomplete="email" required></label><label>What’s going on with homework?<textarea name="t" rows="4" required></textarea></label><button class="btn">Send</button><p class="msg" id="wm" role="status"></p></form>
+</section>
+<footer><span>A sample, not a real organization’s website. Text is placeholder until your book goes in.</span><span>Made by Mian Hasnat Javed, Spiroma</span></footer>
+
+<script>
+const $=i=>document.getElementById(i);
+// [step, weight, shown on a 20-minute night?]
+const W={
+essay:["essay",[["Get out the instructions and one pencil. Nothing else.",2,1],["Say your main idea out loud, then write it in one sentence.",3,1],["List three things that back it up. Single words are fine.",4,1],["Write about the first one. Messy counts.",8,1],["Stand up. Get some water.",3,0,1],["Write about the second and the third.",12,0],["Read it out loud and fix what sounds wrong.",6,0]]],
+math:["math",[["Put a star next to the easiest problem.",2,1],["Do the star one.",3,1],["Do the next three. Skip any that fight back.",9,1],["Stand up. Get some water.",3,0,1],["Do the rest of the ones you know how to do.",12,0],["Go back to the ones you skipped. Write a question mark if you’re still stuck.",7,1]]],
+test:["test",[["Find the page that says what’s on the test.",2,1],["Tick what you already know. Leave it alone.",4,1],["Pick one thing you don’t know. Read just that part.",8,1],["Stand up. Get some water.",3,0,1],["Close the book. Explain it to a wall.",6,1],["Pick a second thing and do the same.",12,0],["Write five quick questions for tomorrow.",5,0]]],
+project:["project",[["Read the instructions and circle the due date.",3,1],["Write down everything it needs. Don’t sort it yet.",6,1],["Circle the one piece you can do tonight.",2,1],["Stand up. Get some water.",3,0,1],["Do that one piece. Only that one.",20,1],["Write what comes next on a sticky note.",3,1]]],
+read:["chapter",[["Count the pages. Put a sticky note halfway.",2,1],["Read only the headings and the picture captions.",3,1],["Read to the sticky note. Follow along with a finger.",11,1],["Stand up. Get some water.",3,0,1],["Read the second half.",13,0],["Say what happened in three sentences.",4,1]]]};
+let S=[],cur=0,left=0,end=0,tick=0,kind="essay",mins=40;
+function plan(k,m){let a=W[k][1].filter(s=>m>20?1:s[2]),t=a.reduce((x,s)=>x+s[1],0),r=a.map(s=>s[3]?s[1]:Math.max(2,Math.round(s[1]*m/t))),d=m-r.reduce((x,y)=>x+y,0),i=r.indexOf(Math.max(...r));r[i]+=d;return a.map((s,j)=>({t:s[0],m:r[j],done:false}))}
+const f=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function draw(){
+  $("rt").textContent=`Tonight’s ${W[kind][0]}: ${S.length}\u00a0stripes, ${mins}\u00a0minutes`;
+  $("rs").textContent="Only look at the stripe you’re on. The grey ones can wait.";
+  $("steps").innerHTML=S.map((s,i)=>{const c=s.done?"done":i===cur?"now":"wait";
+    const time=c==="now"?`<b id="clock">${f(left)}</b>`:`<b>${s.m}<small>min</small></b>`;
+    const act=c==="now"?`<button class="btn" data-a="go">${tick?"Pause":left<s.m*60?"Keep going":"Start"}</button><button class="btn line" data-a="ok">Done</button>`:c==="done"?`<button class="btn" data-a="undo" data-i="${i}">Undo</button>`:"";
+    return `<li class="st ${c}"${c==="now"?' aria-current="step"':""}>${time}<p>${s.t}</p><div class="acts">${act}</div></li>`}).join("");
+  const n=S.filter(s=>s.done).length;
+  $("em").textContent=n===S.length?"You crossed it. Go do something fun.":n?`${n} down, ${S.length-n} to go.`:"The other side is closer than it looks."}
+function stop(){clearInterval(tick);tick=0}
+function load(i){stop();cur=i;left=S[i]?S[i].m*60:0}
+function start(k,m){kind=k;mins=m;S=plan(k,m);load(0);draw()}
+function step(){left=(end-Date.now())/1000;const c=$("clock");if(c)c.textContent=f(left);if(left<=0){stop();left=0;draw();$("live").textContent="Time’s up. Press Done to move to the next stripe."}}
+$("steps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+  if(a==="go"){if(tick)stop();else{if(left<=0)left=S[cur].m*60;end=Date.now()+left*1000;tick=setInterval(step,250)}}
+  if(a==="ok"){S[cur].done=true;const n=S.findIndex(s=>!s.done);load(n<0?S.length:n);$("live").textContent=n<0?"All done.":"Next: "+S[n].t}
+  if(a==="undo"){S[+b.dataset.i].done=false;load(+b.dataset.i)}
+  draw();const nb=document.querySelector(".st.now [data-a=go]");if(nb)nb.focus({preventScroll:true})});
+$("ask").addEventListener("submit",e=>{e.preventDefault();start($("kind").value,+document.querySelector("[name=m]:checked").value);$("road").scrollIntoView();$("road").focus({preventScroll:true})});
+$("again").onclick=()=>{start(kind,mins);$("road").scrollIntoView()};
+start("essay",40);
+
+const sl=$("slides"),w=()=>sl.children[1].offsetLeft-sl.children[0].offsetLeft,ends=()=>{$("pv").disabled=sl.scrollLeft<10;$("nx").disabled=sl.scrollLeft>sl.scrollWidth-sl.clientWidth-10};
+$("pv").onclick=()=>sl.scrollBy({left:-w(),behavior:"smooth"});$("nx").onclick=()=>sl.scrollBy({left:w(),behavior:"smooth"});sl.addEventListener("scroll",ends);addEventListener("resize",ends);ends();
+
+const P=[["Start with two minutes","Pick what’s due at the top of this page and press Start. The first step is always tiny. After that you can stop, and it still counts.",["Pick my homework","#ask"]],
+["Sit nearby, don’t steer","Let your child choose the first stripe and press the button. Your job is to be in the room.","Chapters from your book for parents would open from here.",["Ask a question","#help"]],
+["Use it on the board","Put the stripes on the projector and cross one together as a class.","Your handouts would download from here.",["Ask for the handouts","#help"]]];
+function pane(i){const p=P[i],l=p[p.length-1];$("pane").innerHTML=`<h3>${p[0]}</h3>`+p.slice(1,-1).map(x=>`<p>${x}</p>`).join("")+`<a class="btn" href="${l[1]}">${l[0]}</a>`;$("pane").setAttribute("aria-labelledby","t"+i);[0,1,2].forEach(j=>{const t=$("t"+j);t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1})}
+[0,1,2].forEach(i=>{$("t"+i).onclick=()=>pane(i);$("t"+i).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const j=(i+d+3)%3;pane(j);$("t"+j).focus()}}});pane(0);
+$("w").onsubmit=e=>{e.preventDefault();$("wm").textContent="It works. This is a sample, so nothing was sent."};
+$("give").onclick=()=>$("gm").textContent="This would open your own donation page.";
+</script>
+</body>
+</html>
