@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Unit films</title>
+<meta name="description" content="Demo website by Spiroma for an invented film company: short films, music videos and documentaries, with trailers, credits and a booking form.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Six+Caps&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd60a;--k:#0b0b0a;--pad:clamp(18px,4vw,60px);--t:"Six Caps","Oswald","Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;background:var(--y);color:var(--k);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.black :focus-visible,.reel :focus-visible,dialog :focus-visible{outline-color:var(--y)}
+.note{background:var(--k);color:#d9d4bd;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px}
+header{display:flex;align-items:center;gap:8px 28px;padding:10px var(--pad);flex-wrap:wrap}
+.brand{font:400 46px/1 var(--t);text-decoration:none;margin-right:auto;letter-spacing:.01em}
+nav{display:flex;gap:4px 24px}
+nav a{padding:10px 0;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* the reel: five films, one open at a time */
+.reel{display:flex;height:clamp(340px,56vh,640px);background:var(--k);gap:4px;border-block:4px solid var(--k)}
+.reel button{flex:1 1 0;position:relative;border:0;padding:0;background:var(--k);overflow:hidden;cursor:pointer;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) 50%;filter:brightness(.72);transition:filter .5s}
+.reel b{position:absolute;inset:auto 0 16px;margin:0 auto;width:44px;writing-mode:vertical-rl;rotate:180deg;font:400 44px/1 var(--t);color:var(--y);white-space:nowrap;transition:opacity .3s}
+.reel button:hover img{filter:brightness(1)}
+.reel [aria-pressed=true]{flex-grow:9;cursor:default}
+.reel [aria-pressed=true] img{filter:none}
+.reel [aria-pressed=true] b{opacity:0}
+
+.film{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px clamp(28px,5vw,90px);padding:clamp(14px,2vw,26px) var(--pad) clamp(44px,6vw,88px);align-items:end}
+h1,h2{font:400 clamp(104px,17vw,270px)/.86 var(--t);letter-spacing:-.005em}
+.kind{font-weight:600}
+.film p:not(.bill){max-width:46ch}
+.film .log{font-size:clamp(19px,1.6vw,23px);line-height:1.42;margin:8px 0 20px}
+.btn{display:inline-block;background:var(--k);color:var(--y);border:0;padding:15px 26px;font-weight:650;cursor:pointer;text-decoration:none;min-height:52px}
+.btn:hover{background:#2b2a22}
+.bill{grid-column:1/-1;font:400 clamp(27px,2.7vw,40px)/1.04 var(--t);letter-spacing:.055em;border-top:2px solid var(--k);padding-top:16px;text-transform:uppercase}
+.bill span{white-space:nowrap;margin-right:.7em}.bill i{font-style:normal;opacity:.66;margin-right:.3em}
+
+.black{background:var(--k);color:#efead6}
+.set{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}
+.set img{width:100%;height:clamp(320px,64vh,720px);object-fit:cover;object-position:62% 50%}
+.set div{padding:clamp(28px,4vw,64px) var(--pad) clamp(28px,4vw,56px) clamp(24px,4vw,64px)}
+.set h2,.book h2{font-size:clamp(76px,9vw,150px);line-height:.88}
+.set h2{color:var(--y);margin-bottom:18px}
+.set p+p{margin-top:14px}
+
+.jobs{padding:clamp(40px,6vw,96px) var(--pad);display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:6px 32px;align-items:center;border-top:2px solid var(--k);padding:18px 0}
+.job:last-child{border-bottom:2px solid var(--k)}
+.job h3{font:400 clamp(52px,5.4vw,84px)/.95 var(--t)}
+.job a{font-weight:650;padding:12px 0;text-underline-offset:5px;text-decoration-thickness:2px}
+
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,6vw,110px);padding:clamp(48px,7vw,110px) var(--pad)}
+.book h2{color:var(--y);margin-bottom:18px}
+.book p{max-width:44ch}
+form{display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font-weight:600}
+input,textarea,select{width:100%;font-size:17px;font-weight:400;background:#1c1b17;border:1px solid #57543f;padding:13px 14px;color:#fff;border-radius:0;min-height:50px;appearance:none}
+textarea{min-height:120px;resize:vertical}
+form .btn{background:var(--y);color:var(--k);justify-self:start}
+form .btn:hover{background:#ffe45c}
+#sent{min-height:1.6em;color:var(--y)}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px var(--pad);font-size:15px;background:var(--k);color:#b9b397;border-top:1px solid #35332a}
+footer span:first-child{margin-right:auto}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
+dialog[open]{display:grid;align-content:center}
+.scr{position:relative;width:100%;aspect-ratio:2.39;overflow:hidden}
+.scr img{width:100%;height:100%;object-fit:cover;animation:push 24s linear both}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.22)}}
+.under{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:16px var(--pad)}
+.under p{margin-right:auto;color:#cfc9ae}
+.tc{font-variant-numeric:tabular-nums;color:var(--y);font-weight:600}
+.under button{background:none;border:2px solid var(--y);color:var(--y);padding:11px 20px;font-weight:650;cursor:pointer;min-height:48px}
+
+@media(max-width:760px){
+ nav{gap:4px 18px;font-size:16px}
+ .reel{flex-direction:column;height:auto}
+ .reel button{flex:none;height:58px;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+ .reel [aria-pressed=true]{height:56vw}
+ .reel b{writing-mode:horizontal-tb;rotate:none;inset:auto auto 8px 18px;margin:0;width:auto;font-size:42px}
+ .film,.set,.book{grid-template-columns:minmax(0,1fr)}
+ h1{font-size:clamp(104px,34vw,150px)}
+ .job{grid-template-columns:minmax(0,1fr)}
+ .job a{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="note">Demo by Spiroma. Night Unit, its films and its credits are invented. Photos from Unsplash.</p>
+<header>
+  <a class="brand" href="#top" id="top">Night Unit</a>
+  <nav aria-label="Main"><a href="#films">Films</a><a href="#hire">Hire us</a><a href="#book">Contact</a></nav>
+</header>
+<main>
+  <section id="films" aria-label="Films">
+    <div class="reel" id="reel"></div>
+    <div class="film">
+      <h1 id="t"></h1>
+      <div aria-live="polite">
+        <p class="kind" id="k"></p>
+        <p class="log" id="l"></p>
+        <button class="btn" id="play">Watch the trailer</button>
+      </div>
+      <p class="bill" id="b"></p>
+    </div>
+  </section>
+
+  <section class="black set">
+    <img src="https://images.unsplash.com/photo-1681137063068-081072cf04b4?w=1800&q=76&auto=format" alt="A film crew working at night around a large soft light" loading="lazy">
+    <div>
+      <h2>We shoot after dark</h2>
+      <p>Headlights, motel signs, one lamp left on in a kitchen. We light with what a place already has, then add only what the scene needs.</p>
+      <p>That keeps the crew small, the setup quick, and the location looking like itself.</p>
+    </div>
+  </section>
+
+  <section class="jobs" id="hire" aria-label="What we make">
+    <div class="job"><h3>Music videos</h3><p>One night, one location, one strong idea. You get the full video and vertical cuts for social.</p><a href="#book" data-j="Music video">Ask about a date</a></div>
+    <div class="job"><h3>Short films</h3><p>From a finished script to a festival-ready master, with sound and color handled in house.</p><a href="#book" data-j="Short film">Send your script</a></div>
+    <div class="job"><h3>Documentaries</h3><p>Small crew, long nights, real people. We stay until the story turns up.</p><a href="#book" data-j="Documentary">Tell us the story</a></div>
+  </section>
+
+  <section class="black book" id="book">
+    <div>
+      <h2>Got a night in mind?</h2>
+      <p>Tell us the date, the place and what happens in the first shot. That's enough to start.</p>
+    </div>
+    <form id="f">
+      <label for="n">Your name<input id="n" name="name" autocomplete="name" required></label>
+      <label for="e">Email<input id="e" name="email" type="email" autocomplete="email" required></label>
+      <label for="j">What are you making?<select id="j" name="job"><option>Music video</option><option>Short film</option><option>Documentary</option><option>Something else</option></select></label>
+      <label for="m">The first shot<textarea id="m" name="message"></textarea></label>
+      <button class="btn">Send it</button>
+      <p id="sent" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer><span>Night Unit (demo)</span><span>Website by Spiroma</span></footer>
+
+<dialog id="d" aria-label="Trailer">
+  <div class="scr"><img id="di" alt=""></div>
+  <div class="under"><p id="dp"></p><span class="tc" id="tc">00:00:00:00</span><button id="x">Close</button></div>
+</dialog>
+
+<script>
+{
+const U=(i,w)=>`https://images.unsplash.com/photo-${i}?w=${w}&q=76&auto=format`;
+const films=[
+ {t:"High Beam",k:"Short film, 14 minutes",i:"1608234773664-743b2156d136",x:"52%",a:"A woman in a pale dress caught in a car's headlights on a forest road",l:"She only stopped to ask for directions. The driver already knew her name.",c:[["Written and directed by","Ada Quill"],["Director of photography","Jonah Pike"],["Sound","Wren Castellan"],["Editor","Milo Farrow"]]},
+ {t:"No Vacancy",k:"Music video, 4 minutes",i:"1796079041412-b4e955b591b4",x:"55%",a:"A person in a hoodie facing a glowing red motel sign at night",l:"One take, one parking lot, and a singer who can't get past the front desk.",c:[["Directed by","Ada Quill"],["Camera","Jonah Pike"],["Lighting","Tess Orlov"],["Color","Milo Farrow"]]},
+ {t:"Dead Battery",k:"Short film, 9 minutes",i:"1698533188601-2432adf826f4",x:"62%",a:"An old black car with its headlights on beside a single work lamp",l:"Two brothers, one car, and the last working lamp for thirty miles.",c:[["Directed by","Jonah Pike"],["Written by","Ada Quill"],["Production design","Lena Voss"],["Sound","Wren Castellan"]]},
+ {t:"Long Way Home",k:"Documentary, 31 minutes",i:"1532691991857-f2d942d4bb13",x:"50%",a:"A man seen from behind, looking at city lights across the water",l:"A ferry pilot's last month of night crossings, told from the wheelhouse.",c:[["Directed by","Ada Quill"],["Camera","Tess Orlov"],["Sound","Wren Castellan"],["Editor","Milo Farrow"]]},
+ {t:"The Neighbors",k:"Feature, in development",i:"1511909022865-a30191182d6d",x:"38%",a:"A low house at night with lit windows under a sky full of stars",l:"Every light in the house is on. Nobody has lived there since spring.",c:[["Written by","Ada Quill"],["Producer","Lena Voss"],["Director of photography","Jonah Pike"]]}
+];
+const $=i=>document.getElementById(i), reel=$("reel");
+let now=0;
+reel.innerHTML=films.map((f,n)=>`<button type="button" aria-pressed="${n==0}" aria-label="${f.t}" style="--x:${f.x}"><img src="${U(f.i,1700)}" alt="${f.a}"><b aria-hidden="true">${f.t}</b></button>`).join("");
+const show=n=>{now=n;const f=films[n];
+ [...reel.children].forEach((b,i)=>b.setAttribute("aria-pressed",i==n));
+ $("t").textContent=f.t;$("k").textContent=f.k;$("l").textContent=f.l;
+ $("b").innerHTML=f.c.map(([r,p])=>`<span><i>${r}</i>${p}</span>`).join(" ");
+ $("play").textContent=f.k.startsWith("Feature")?"See the teaser":"Watch the trailer"};
+reel.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show([...reel.children].indexOf(b))});
+reel.addEventListener("keydown",e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!s)return;e.preventDefault();const n=(now+s+films.length)%films.length;show(n);reel.children[n].focus()});
+show(0);
+const d=$("d");let start,raf;
+const p2=n=>String(n).padStart(2,"0");
+const tick=t=>{start??=t;const f=Math.floor((t-start)/1000*24);$("tc").textContent=`00:${p2(Math.floor(f/1440))}:${p2(Math.floor(f/24)%60)}:${p2(f%24)}`;raf=requestAnimationFrame(tick)};
+$("play").onclick=()=>{const f=films[now],i=$("di");i.src=U(f.i,2200);i.alt=f.a;i.style.objectPosition=f.x+" 50%";$("dp").textContent=`${f.t}. Your real trailer plays here.`;start=undefined;d.showModal();raf=requestAnimationFrame(tick)};
+$("x").onclick=()=>d.close();
+d.addEventListener("close",()=>cancelAnimationFrame(raf));
+document.querySelectorAll("[data-j]").forEach(a=>a.addEventListener("click",()=>{$("j").value=a.dataset.j}));
+$("f").onsubmit=e=>{e.preventDefault();$("sent").textContent="This is a demo, so nothing was sent. On your site this lands in your inbox."};
+}
+</script>
+</body>
+</html>
