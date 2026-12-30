@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarn & Vale Instruments</title>
+<meta name="description" content="Demo online store by Spiroma for an invented medical instrument company: sizes, live search, a cart with volume prices, and ordering by catalog number.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0a0d0c;--g:#1c4538;--g2:#12332a;--l:#cfe0d8;--w:#f3f7f5;--r:#d8232d;--line:#ffffff24;--pad:clamp(16px,3.4vw,56px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;background:var(--k);color:var(--w);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,h3{letter-spacing:-.022em;text-wrap:balance;line-height:1.04}
+.note{background:#000;color:#b9c7c0;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--k);display:flex;align-items:center;gap:12px 28px;padding:12px var(--pad);border-bottom:1px solid var(--line)}
+.brand{font-weight:750;font-size:21px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.find{flex:1;max-width:520px;margin-left:auto}
+.find input{width:100%;height:46px;border:1px solid #ffffff3d;border-radius:4px;background:#ffffff0f;padding:0 14px}
+.find input::placeholder{color:#a9b8b1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:4px;border:1px solid transparent;background:var(--r);color:#fff;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#b7161f}
+.btn.q{background:none;border-color:#ffffff66}.btn.q:hover{background:#ffffff1a}
+.btn b{font-variant-numeric:tabular-nums}
+
+.hero{position:relative;aspect-ratio:2400/1350;max-height:none;overflow:hidden;background:var(--g2)}
+.hero>img{height:100%;object-fit:cover}
+.hero .say{position:absolute;left:var(--pad);bottom:clamp(20px,4vw,64px);width:min(27vw,440px)}
+.hero h1{font-size:clamp(30px,4.1vw,68px);font-weight:700}
+.hero p{margin:18px 0 24px;color:var(--l);font-size:clamp(16px,1.25vw,20px)}
+.tag{position:absolute;translate:-50% 0;border:0;background:#0a0d0cd9;color:#fff;border-radius:4px;padding:7px 11px;font-size:14px;line-height:1.25;text-align:center;white-space:nowrap;transition:background .15s}
+.tag:hover{background:var(--r)}.tag span{display:block;color:#cfe0d8;font-variant-numeric:tabular-nums}.tag:hover span{color:#fff}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:clamp(36px,5vw,72px) var(--pad) 20px;align-items:end}
+.bar h2{font-size:clamp(28px,3vw,46px);margin-right:auto;padding-right:24px}
+.bar button{min-height:44px;padding:0 16px;border:1px solid #ffffff3d;border-radius:4px;background:none;font-weight:550}
+.bar button:hover{border-color:#fff}
+.bar [aria-pressed=true]{background:var(--w);color:var(--k);border-color:var(--w)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 2px;padding:0 var(--pad)}
+.it{display:flex;flex-direction:column;margin-bottom:34px}
+.it .pic{border:0;padding:0;background:var(--g2);aspect-ratio:1;overflow:hidden}
+.it img{height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.it .pic:hover img{scale:1.05}
+.it h3{font-size:19px;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin:14px 0 2px}
+.it p{color:#a9b8b1;font-size:15px}
+.it .f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:12px 14px 0 0}
+.it .f b{font-size:18px;font-variant-numeric:tabular-nums}
+.it .f .btn{min-height:44px;padding:0 16px}
+.none{padding:40px var(--pad) 80px;color:var(--l)}
+
+.quick{background:var(--g);padding:clamp(48px,6vw,96px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,6vw,110px);margin-top:clamp(20px,3vw,44px)}
+.quick h2{font-size:clamp(30px,3.6vw,58px)}
+.quick p{color:var(--l);margin-top:16px;max-width:34em}
+.quick textarea{width:100%;height:170px;border:1px solid #ffffff4d;border-radius:4px;background:#0000003d;padding:14px 16px;font-size:17px;line-height:1.7;font-variant-numeric:tabular-nums;resize:vertical}
+.quick label{display:block;font-weight:650;margin-bottom:8px}
+.quick .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:14px}
+.quick output{color:#fff}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(24px,4vw,72px);padding:clamp(48px,6vw,96px) var(--pad)}
+.info h3{font-size:22px;margin-bottom:10px}.info p{color:#b9c7c0}
+footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding:24px var(--pad) 40px;color:#a9b8b1;border-top:1px solid var(--line);font-size:15px}
+
+dialog{border:0;color:var(--w);background:var(--k);padding:0;margin:auto;max-width:none;max-height:none}
+dialog::backdrop{background:#000000b8}
+#one{width:min(1080px,94vw);max-height:94dvh;overflow:auto;border:1px solid #ffffff2e;border-radius:6px}
+#one .in{display:grid;grid-template-columns:1.05fr 1fr}
+#one .big{background:var(--g2)}#one .big img{height:100%;object-fit:cover}
+#one .tx{padding:clamp(20px,3vw,40px)}
+#one h2{font-size:clamp(26px,2.6vw,38px);padding-right:48px}
+#one .tx>p{color:#c3d1ca;margin:14px 0 20px}
+fieldset{border:0;padding:0}legend{font-weight:650;margin-bottom:8px;padding:0}
+.sz{display:grid;gap:6px}
+.sz label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid #ffffff3d;border-radius:4px;padding:11px 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.sz label:has(:checked){border-color:#fff;background:#ffffff14}.sz small{color:#a9b8b1;font-size:14px;display:block}
+.sz input{accent-color:var(--r);width:18px;height:18px}
+.buy{display:flex;gap:10px;margin:18px 0}
+.buy .btn{flex:1}
+.st{display:inline-grid;grid-template-columns:44px 40px 44px;align-items:center;border:1px solid #ffffff4d;border-radius:4px;text-align:center;font-variant-numeric:tabular-nums}
+.st button{height:46px;border:0;background:none;font-size:20px}.st button:hover{background:#ffffff1a}
+.sp{width:100%;border-collapse:collapse;font-size:15px}.sp td{border-top:1px solid var(--line);padding:9px 0;vertical-align:top}.sp td:first-child{color:#a9b8b1;width:38%}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:4px;border:1px solid #ffffff4d;background:#0a0d0ccc;font-size:22px;line-height:1;z-index:2}.x:hover{background:#ffffff26}
+#cart{margin:0 0 0 auto;height:100dvh;width:min(520px,100vw);border-left:1px solid #ffffff2e}
+#cart .c{display:flex;flex-direction:column;height:100%}
+#cart h2{font-size:28px;padding:22px 24px 16px}
+.ls{flex:1;overflow:auto;padding:0 24px;list-style:none}
+.ls li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.ls img{aspect-ratio:1;object-fit:cover}
+.ls h3{font-size:16px;font-weight:650;line-height:1.25;letter-spacing:0}.ls p{font-size:14px;color:#a9b8b1}
+.ls .st{grid-template-columns:44px 32px 44px;margin-top:8px}.ls .st button{height:44px}
+.ls b{font-variant-numeric:tabular-nums}.ls em{display:block;font-style:normal;font-size:14px;color:#8fe0b9;text-align:right}
+.end{border-top:1px solid var(--line);padding:16px 24px 24px;background:#101614}
+.end .t{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;color:#c3d1ca}.end .t.s{font-size:22px;font-weight:700;color:#fff;margin:4px 0 14px}
+.end .btn{width:100%;margin-top:8px}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.po[hidden]{display:none}
+.po label{font-size:14px;color:#c3d1ca}.po label.w{grid-column:1/-1}.po input{width:100%;height:46px;border:1px solid #ffffff4d;border-radius:4px;background:#ffffff0f;padding:0 12px;margin-top:4px;color:#fff}
+.say2{margin-top:10px;font-size:15px;color:#8fe0b9;min-height:1.5em}
+
+@media(max-width:1340px){.tag{display:none}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}
+.hero{aspect-ratio:auto;display:flex;flex-direction:column}.hero>img{height:auto;aspect-ratio:1.9;object-position:84% 50%}.hero .say{position:static;width:auto;padding:28px var(--pad) 32px;background:var(--k)}}
+@media(max-width:760px){
+header{flex-wrap:wrap;padding-block:10px;gap:10px}.brand{margin-right:auto;font-size:19px}.find{order:3;flex:1 0 100%;max-width:none}html{scroll-padding-top:104px}
+.hero>img{aspect-ratio:1.18}.hero h1{font-size:40px}.hero p{font-size:17px}
+.grid{grid-template-columns:1fr 1fr;gap:2px 10px}.bar h2{flex:1 0 100%;margin-bottom:8px}.it h3{font-size:16px}.it p{font-size:14px}.it .f{padding-right:0;gap:6px}.it .f .btn{padding:0 14px}
+.quick,.info,#one .in{grid-template-columns:1fr}#one .big{aspect-ratio:1.5}#one{width:100vw;max-height:100dvh;height:100dvh;border:0;border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="note">Demo store by Spiroma. Tarn &amp; Vale, its products and its prices are invented, and nothing here can be bought.</p>
+<header>
+<a class="brand" href="#top">Tarn &amp; Vale Instruments</a>
+<form class="find" role="search" id="sf"><input id="q" type="search" placeholder="Search by name or catalog number" aria-label="Search by name or catalog number" autocomplete="off"></form>
+<button class="btn" id="oc">Order <b id="n">0</b></button>
+</header>
+<main id="top">
+<section class="hero"><img src="img/hero.jpg" width="2400" height="1350" alt="Six steel instruments in a row on green surgical cloth: a scalpel handle, tissue forceps, scissors, a needle holder with gold rings, hemostatic forceps and sponge forceps" fetchpriority="high">
+<div class="say"><h1>The tray, piece by piece</h1><p>Order one instrument or restock a whole clinic. Every size has its own catalog number and price.</p><a class="btn" href="#shop">See all instruments</a></div>
+<div id="tags"></div></section>
+<section id="shop"><div class="bar"><h2 id="ct">All instruments</h2><div id="fl" style="display:contents"></div></div><div class="grid" id="gr"></div><p class="none" id="no" hidden></p></section>
+<section class="quick" id="quick"><div><h2>Know the numbers? Paste them.</h2><p>Type or paste one catalog number per line, with how many you need after it. It goes straight into your order. Ten or more of the same size takes 10% off that line.</p></div>
+<form id="qf"><label for="qt">Catalog numbers</label><textarea id="qt" spellcheck="false">TV-2015 x 12
+TV-3014 x 4
+TV-1003 x 20</textarea><div class="row"><button class="btn">Add to order</button><output id="qo"></output></div></form></section>
+<section class="info"><div><h3>Clinics and hospitals</h3><p>Choose “Order with a purchase order” and pay by invoice. No card needed.</p></div><div><h3>Delivery</h3><p>Orders placed before 2 PM leave the same day. Delivery is free over $250.</p></div><div><h3>Returns</h3><p>Send back unused instruments in their packaging within 30 days.</p></div></section>
+</main>
+<footer><span>Tarn &amp; Vale Instruments (demo)</span><span>Store by Spiroma</span></footer>
+<dialog id="one" aria-labelledby="ot"><div class="in" id="oi"></div></dialog>
+<dialog id="cart" aria-labelledby="ch"><div class="c"><button class="x" data-close aria-label="Close">×</button><h2 id="ch">Your order</h2><ul class="ls" id="ls"></ul><div class="end" id="en"></div></div></dialog>
+<script>
+// one place for every product: id, group, name, short line, description, material, sizes [catalog number, size, price]
+const P=[
+["needle","Holding","Needle holder","Gold rings, hard-metal jaws","Grips a suture needle without letting it turn. The gold rings mark the hard-metal jaw inserts.","Stainless steel, tungsten carbide inserts",[["TV-2015","15 cm",64],["TV-2018","18 cm",72],["TV-2020","20 cm",79]]],
+["kelly","Holding","Hemostatic forceps","Straight, with ratchet","Clamps small vessels and stays closed on a three-step ratchet.","Stainless steel",[["TV-3014","14 cm, straight",28],["TV-3114","14 cm, curved",29],["TV-3016","16 cm, straight",32]]],
+["scissors","Cutting","Dissecting scissors","Long handles, short blades","Long handles and fine blades for working deep with control.","Stainless steel",[["TV-1018","18 cm",46],["TV-1020","20 cm",52],["TV-1023","23 cm",58]]],
+["scalpel","Cutting","Scalpel handle","Fits standard blades","Flat handle with a ridged grip. Blades are sold separately.","Stainless steel",[["TV-1003","No. 3",9],["TV-1004","No. 4",9],["TV-1007","No. 7, slim",12]]],
+["adson","Holding","Tissue forceps","Fine tips, wide grip","A wide thumb rest and fine tips for handling skin edges.","Stainless steel",[["TV-2212","12 cm, plain",18],["TV-2213","12 cm, toothed",19]]],
+["sponge","Holding","Sponge forceps","Oval jaws, 24 cm","Holds gauze and swabs at a distance.","Stainless steel",[["TV-2424","24 cm, straight",38],["TV-2425","24 cm, curved",39]]],
+["retractor","Holding","Retractor, pair","Two double-ended blades","Two blades that nest together, each with a short and a long end.","Stainless steel",[["TV-2622","Pair, 21 cm",44]]],
+["basin","Trays","Kidney dish","Deep, rolled rim","A deep dish with a rolled rim that is comfortable to hold.","Stainless steel",[["TV-5020","20 cm",17],["TV-5025","25 cm",22]]],
+["steth","Diagnostic","Stethoscope","Two-sided chest piece","Flat side for high sounds, bell side for low ones.","Steel chest piece, soft tubing",[["TV-4070","Black, 70 cm",89]]],
+["hammer","Diagnostic","Reflex hammer","Red rubber head","Triangular rubber head on a light steel loop.","Steel handle, rubber head",[["TV-4120","20 cm",15]]],
+["fork","Diagnostic","Tuning fork","128 Hz, with weights","For quick hearing and vibration checks. The weights slide off.","Steel",[["TV-4128","128 Hz",26],["TV-4256","256 Hz",26]]],
+["mirror","Dental","Mouth mirror","Knurled handle","Small round mirror on a ridged handle that is easy to hold with gloves on.","Stainless steel, glass",[["TV-6004","No. 4, 22 mm",11],["TV-6005","No. 5, 24 mm",11]]]];
+const $=i=>document.getElementById(i),m=n=>"$"+(n%1?n.toFixed(2):n),A={};P.forEach((p,i)=>p[6].forEach(s=>A[s[0]]=[p,s]));
+const G=["All",...new Set(P.map(p=>p[1]))];let g="All",C=new Map();
+$("fl").innerHTML=G.map(x=>`<button aria-pressed="${x==g}" data-g="${x}">${x}</button>`).join("");
+$("fl").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;g=b.dataset.g;$("fl").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));list()};
+function list(){const q=$("q").value.trim().toLowerCase(),r=P.filter(p=>(g=="All"||p[1]==g)&&(!q||(p[1]+p[2]+p[3]+p[5]+p[6].map(s=>s[0]+s[1])).toLowerCase().includes(q)));
+$("ct").textContent=q?`${r.length} ${r.length==1?"match":"matches"} for “${$("q").value.trim()}”`:g=="All"?"All instruments":g;
+$("gr").innerHTML=r.map(p=>`<article class="it"><button class="pic" data-o="${p[0]}" aria-label="Open ${p[2]}"><img loading="lazy" src="img/${p[0]}.jpg" width="1000" height="1000" alt=""></button><h3>${p[2]}</h3><p>${p[3]}</p><div class="f"><b>${p[6].length>1?"<span style='font-weight:400;font-size:15px;color:#a9b8b1'>from</span> ":""}${m(Math.min(...p[6].map(s=>s[2])))}</b><button class="btn" data-o="${p[0]}">${p[6].length>1?"Sizes":"View"}</button></div></article>`).join("");
+$("no").hidden=!!r.length;$("no").textContent="Nothing matches that. Try a shorter word, or clear the search to see everything."}
+$("q").oninput=()=>{list();if($("q").value)$("shop").scrollIntoView({block:"start"})};$("sf").onsubmit=e=>e.preventDefault();
+document.addEventListener("click",e=>{const o=e.target.closest("[data-o]"),x=e.target.closest("[data-close]");if(o)open1(o.dataset.o);if(x)x.closest("dialog").close();if(e.target.nodeName=="DIALOG")e.target.close()});
+$("tags").innerHTML=[["scalpel",31,14.5],["adson",40,17],["scissors",50,17.2],["needle",62.7,24.8],["kelly",73.6,22.4],["sponge",84.5,1.6]].map(([k,x,y])=>{const p=P.find(p=>p[0]==k);return`<button class="tag" data-o="${k}" style="left:${x}%;top:${y}%">${p[2]}<span>${p[6].length>1?"from ":""}${m(p[6][0][2])}</span></button>`}).join("");
+let qty=1;
+function open1(k){const p=P.find(p=>p[0]==k);qty=1;$("oi").innerHTML=`<div class="big"><img src="img/${k}.jpg" width="1000" height="1000" alt="${p[2]}"></div><form class="tx"><button type="button" class="x" data-close aria-label="Close">×</button><h2 id="ot">${p[2]}</h2><p>${p[4]}</p><fieldset><legend>Size</legend><div class="sz">${p[6].map((s,i)=>`<label><input type="radio" name="s" value="${s[0]}" ${i?"":"checked"}><span>${s[1]}<small>${s[0]}</small></span><b>${m(s[2])}</b></label>`).join("")}</div></fieldset><div class="buy"><span class="st"><button type="button" data-d="-1" aria-label="One less">−</button><b id="qv">1</b><button type="button" data-d="1" aria-label="One more">+</button></span><button class="btn" id="ab"></button></div><table class="sp"><tr><td>Material</td><td>${p[5]}</td></tr><tr><td>Supplied</td><td>Not sterile. Clean and sterilize before use.</td></tr><tr><td>10 or more</td><td>10% off, per size</td></tr></table></form>`;
+const f=$("oi").querySelector("form"),up=()=>{const s=A[f.s.value][1];$("qv").textContent=qty;$("ab").textContent=`Add ${qty} for ${m(line(s[2],qty))}`};
+f.onchange=up;f.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{qty=Math.max(1,Math.min(999,qty+ +b.dataset.d));up()});f.onsubmit=e=>{e.preventDefault();add(f.s.value,qty);$("one").close();cart()};up();$("one").showModal();$("one").scrollTop=0}
+const line=(p,q)=>Math.round(p*q*(q>=10?.9:1)*100)/100;
+function add(c,q){C.set(c,Math.min(999,(C.get(c)||0)+q));count()}
+function count(){$("n").textContent=[...C.values()].reduce((a,b)=>a+b,0)}
+function draw(){const L=[...C];$("ls").innerHTML=L.map(([c,q])=>{const[p,s]=A[c];return`<li><img src="img/${p[0]}.jpg" width="76" height="76" alt=""><div><h3>${p[2]}</h3><p>${s[1]}, ${c}</p><span class="st"><button data-c="${c}" data-d="-1" aria-label="One less ${p[2]}">−</button><b>${q}</b><button data-c="${c}" data-d="1" aria-label="One more ${p[2]}">+</button></span></div><div><b>${m(line(s[2],q))}</b>${q>=10?"<em>10% off</em>":""}</div></li>`}).join("")||`<li style="display:block;color:#c3d1ca">Nothing here yet. Choose an instrument, or paste catalog numbers at the bottom of the page.</li>`;
+const t=L.reduce((a,[c,q])=>a+line(A[c][1][2],q),0),full=L.reduce((a,[c,q])=>a+A[c][1][2]*q,0),sh=!t||t>=250?0:12;
+$("en").innerHTML=L.length?`${full>t?`<div class="t"><span>Volume discount</span><span>−${m(full-t)}</span></div>`:""}<div class="t"><span>Delivery</span><span>${sh?m(sh):"Free"}</span></div><div class="t s"><span>Total</span><span>${m(t+sh)}</span></div><button class="btn" id="pay">Pay by card</button><button class="btn q" id="pb" aria-expanded="false">Order with a purchase order</button><form class="po" id="po" hidden><label class="w">Clinic or hospital<input required name="a" autocomplete="off"></label><label>PO number<input required name="b" autocomplete="off"></label><label>Email for the invoice<input required type="email" name="c" autocomplete="off"></label><button class="btn w" style="grid-column:1/-1">Send order</button></form><p class="say2" id="sy" role="status"></p>`:"";
+if(L.length){$("pay").onclick=()=>$("sy").textContent="This is a demo, so there is no payment. On your store the card page opens here.";$("pb").onclick=()=>{const h=$("po").hidden=!$("po").hidden;$("pb").setAttribute("aria-expanded",!h);if(!h)$("po").a.focus()};$("po").onsubmit=e=>{e.preventDefault();$("sy").textContent="This is a demo, so nothing was sent. On your store this order lands in your inbox, ready to invoice."}}}
+$("ls").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c,q=C.get(c)+ +b.dataset.d;q>0?C.set(c,Math.min(999,q)):C.delete(c);count();draw();const n=$("ls").querySelector(`[data-c="${c}"][data-d="${b.dataset.d}"]`);if(n)n.focus()};
+function cart(){draw();$("cart").showModal()}
+$("oc").onclick=cart;
+$("qf").onsubmit=e=>{e.preventDefault();let ok=0,bad=[];$("qt").value.split(/\n+/).map(l=>l.trim()).filter(Boolean).forEach(l=>{const r=l.toUpperCase().match(/^(?:TV)?[-\s]*(\d{4})(?:\s*[X×,;:\s]\s*(\d{1,3}))?$/),c=r&&"TV-"+r[1];if(c&&A[c]&&r[2]!=="0"){add(c,+(r[2]||1));ok++}else bad.push(l)});
+$("qo").textContent=bad.length?`${ok?ok+" added. ":""}Can’t find: ${bad.slice(0,3).join(", ")}`:ok?"":"Type at least one catalog number.";if(ok&&!bad.length)cart()};
+list();
+</script>
+</body>
+</html>
